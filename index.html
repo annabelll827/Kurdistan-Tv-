@@ -176,22 +176,36 @@
                 
                 <div class="grid grid-cols-2 gap-3 overflow-y-auto pr-1">
                     
+                    <!-- Afarin TV -->
+                    <div @click="changeChannel('Afarin TV', 'https://gg.hls2.xyz/live/Afarin%20Kids%20TV/playlist.m3u8', false)" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center font-bold text-white mb-2 shadow">AF</div>
+                        <span class="text-xs font-bold text-white">Afarin TV</span>
+                    </div>
+
+                    <!-- Afarin Baxcha -->
+                    <div @click="changeChannel('Afarin Baxcha', 'https://5dcabf026b188.streamlock.net/afarinTV/livestream/playlist.m3u8', false)" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-orange-500 to-amber-600 flex items-center justify-center font-bold text-white mb-2 shadow">AB</div>
+                        <span class="text-xs font-bold text-white">Afarin Baxcha</span>
+                    </div>
+
                     <!-- Rudaw HD -->
-                    <div @click="changeChannel('Rudaw HD', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F113225.m3u8%26ext%3D.m3u8&ext=.m3u8', false)" 
+                    <div @click="changeChannel('Rudaw HD', 'https://www.youtube.com/embed/live_stream?channel=UCLU279E47c4z20yvM-1Z3-Q&autoplay=1', true)" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-amber-500 to-red-700 flex items-center justify-center font-bold text-white mb-2 shadow">RUDAW</div>
                         <span class="text-xs font-bold text-white">Rudaw HD</span>
                     </div>
 
                     <!-- K24 -->
-                    <div @click="changeChannel('K24', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F113227.m3u8%26ext%3D.m3u8&ext=.m3u8', false)" 
+                    <div @click="changeChannel('K24', 'https://www.youtube.com/embed/live_stream?channel=UCtJzQZz49_zO2K3p0oVwGg&autoplay=1', true)" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-blue-500 to-cyan-700 flex items-center justify-center font-bold text-white mb-2 shadow">K24</div>
                         <span class="text-xs font-bold text-white">K24</span>
                     </div>
 
                     <!-- Payaam -->
-                    <div @click="changeChannel('Payaam', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F113228.m3u8%26ext%3D.m3u8&ext=.m3u8', false)" 
+                    <div @click="changeChannel('Payaam', 'https://www.youtube.com/embed/live_stream?channel=UCk15XwJzE1Z4G7p9s-8c03w&autoplay=1', true)" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-green-600 to-emerald-800 flex items-center justify-center font-bold text-white mb-2 shadow">P</div>
                         <span class="text-xs font-bold text-white">Payaam</span>
