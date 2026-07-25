@@ -3,28 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Callvin.Tv - چونەژوورەوە</title>
+    <title>Callvin.Tv - پەخشی تەلەڤیزیۆن</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Alpine.js CDN for reactivity -->
+    <!-- Alpine.js CDN -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        /* Dark Gradient Background */
         body {
             background: radial-gradient(circle at center, #1e1e2e 0%, #0d0d15 100%);
         }
-        
-        /* Custom Input Style */
         .code-input {
             background-color: transparent;
-            border: 2px solid #4f46e5; /* Indigo border */
+            border: 2px solid #4f46e5;
             border-radius: 9999px;
             color: white;
-            font-size: 1.5rem;
-            font-weight: bold;
+            font-size: 1.2rem;
             text-align: center;
             transition: all 0.3s ease;
         }
@@ -32,8 +34,6 @@
             box-shadow: 0 0 15px rgba(79, 70, 229, 0.5);
             outline: none;
         }
-        
-        /* Custom Button Style */
         .login-btn {
             background: linear-gradient(45deg, #4f46e5, #818cf8);
             color: white;
@@ -44,86 +44,156 @@
             box-shadow: 0 0 20px rgba(79, 70, 229, 0.7);
             transform: scale(1.02);
         }
-        
-        /* Custom Xtream Button Style */
-        .xtream-btn {
-            background-color: transparent;
-            border: 1px solid #374151; /* Slate 700 border */
-            color: #9ca3af; /* Slate 400 */
-            border-radius: 9999px;
-            transition: all 0.3s ease;
-        }
-        .xtream-btn:hover {
-            background-color: rgba(55, 65, 81, 0.3);
-            color: white;
-            border-color: #4b5563; /* Slate 600 */
-        }
-        
-        /* Loader animation */
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .loader {
-            border: 3px solid #4f46e5;
-            border-top: 3px solid transparent;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            animation: spin 1s linear infinite;
+        .video-js {
+            width: 100%;
+            height: 100%;
+            border-radius: 0.75rem;
+            overflow: hidden;
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center font-sans p-4">
+<body class="min-h-screen font-sans text-slate-100 flex flex-col justify-between" 
+      x-data="{ 
+          isUnlocked: false, 
+          accessKey: '', 
+          errorMessage: false,
+          currentChannel: 'Rudaw HD',
+          currentStream: 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.rudaw.net%2Fhls%2Frudaw-tv%2Fmaster.m3u8&ext=.m3u8',
+          unlock() {
+              if (this.accessKey.trim() === 'Callvin.Tv') {
+                  this.isUnlocked = true;
+                  this.errorMessage = false;
+              } else {
+                  this.errorMessage = true;
+              }
+          }
+      }">
 
-    <!-- Main Login Card -->
-    <div x-data="{ accessKey: 'Callvin.Tv', isLoading: false }" class="bg-slate-900/80 backdrop-blur-sm border border-slate-800 p-10 rounded-3xl shadow-2xl w-full max-w-md flex flex-col items-center text-center space-y-8">
-        
-        <!-- Lock Icon -->
-        <div class="bg-slate-800 p-5 rounded-full shadow-inner">
-            <svg class="w-14 h-14 text-indigo-400" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2a5 5 0 0 1 5 5v1h1a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3h1V7a5 5 0 0 1 5-5zm3 8V7a3 3 0 0 0-6 0v3h6zm-6 4a2 2 0 0 0 0 4 2 2 0 0 0 0-4zm8 0a2 2 0 0 0 0 4 2 2 0 0 0 0-4z"/>
-            </svg>
-        </div>
-        
-        <!-- Titles -->
-        <div class="space-y-2">
-            <h1 class="text-4xl font-extrabold text-white tracking-tight">Channels Locked</h1>
-            <p class="text-slate-400 text-sm max-w-sm">
-                Default channels are hidden. Enter your Access Key or connect an Xtream Code to unlock and watch live TV.
-            </p>
-        </div>
-        
-        <!-- Input Field (Pre-filled with Callvin.Tv) -->
-        <input 
-            type="text" 
-            x-model="accessKey" 
-            class="code-input w-full px-8 py-5 text-lg"
-            placeholder="Access Key"
-            readonly
-        />
-        
-        <!-- Login Button -->
-        <button 
-            @click="isLoading = true; setTimeout(() => { isLoading = false; alert('Connecting with ' + accessKey + '...'); }, 1500)"
-            class="login-btn w-full py-5 text-lg font-semibold flex items-center justify-center gap-3 shadow-lg shadow-indigo-600/20"
-            :class="{ 'opacity-70 cursor-wait': isLoading }"
-            :disabled="isLoading"
-        >
-            <span x-show="!isLoading">Unlock Channels</span>
-            <span x-show="isLoading" class="loader"></span>
-            <span x-show="isLoading">Connecting...</span>
-        </button>
-        
-        <!-- Xtream Button -->
-        <button class="xtream-btn w-full py-4 text-base font-medium">
-            Connect Xtream Code
-        </button>
+    <!-- ================= PAGE 1: LOCK SCREEN ================= -->
+    <div x-show="!isUnlocked" class="min-h-screen flex items-center justify-center p-4 w-full">
+        <div class="bg-slate-900/80 backdrop-blur-sm border border-slate-800 p-10 rounded-3xl shadow-2xl w-full max-w-md flex flex-col items-center text-center space-y-6">
+            
+            <div class="bg-slate-800 p-5 rounded-full shadow-inner">
+                <svg class="w-14 h-14 text-indigo-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2a5 5 0 0 1 5 5v1h1a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3h1V7a5 5 0 0 1 5-5zm3 8V7a3 3 0 0 0-6 0v3h6zm-6 4a2 2 0 0 0 0 4 2 2 0 0 0 0-4zm8 0a2 2 0 0 0 0 4 2 2 0 0 0 0-4z"/>
+                </svg>
+            </div>
+            
+            <div class="space-y-2">
+                <h1 class="text-3xl font-extrabold text-white tracking-tight">Channels Locked</h1>
+                <p class="text-slate-400 text-sm max-w-sm">
+                    Default channels are hidden. Enter your Access Key to unlock and watch live TV.
+                </p>
+            </div>
+            
+            <!-- Input Field -->
+            <input 
+                type="text" 
+                x-model="accessKey" 
+                class="code-input w-full px-6 py-4"
+                placeholder="Enter Access Key"
+            />
 
-        <!-- Footer / Additional Info -->
-        <p class="text-xs text-slate-600 mt-6">Device ID: A9B8-C7D6-E5F4</p>
+            <!-- Error Message -->
+            <p x-show="errorMessage" class="text-red-500 text-xs font-semibold">کۆدی هەڵەیە! تکایە Callvin.Tv بنووسە</p>
+            
+            <!-- Unlock Button -->
+            <button 
+                @click="unlock()"
+                class="login-btn w-full py-4 text-lg font-semibold shadow-lg shadow-indigo-600/20"
+            >
+                Unlock Channels
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 2: CHANNELS MENU & PLAYER ================= -->
+    <div x-show="isUnlocked" class="flex flex-col min-h-screen justify-between" style="display: none;">
+        
+        <!-- Header -->
+        <header class="bg-slate-900 border-b border-slate-800 py-4 px-6 shadow-md flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <h1 class="text-xl font-bold tracking-wide text-indigo-400">Amanj TV</h1>
+            </div>
+            <button @click="isUnlocked = false; accessKey = ''" class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-red-500/20 transition">
+                لۆگۆت / داخستن
+            </button>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 my-auto">
+            
+            <!-- Video Player -->
+            <div class="lg:col-span-2 flex flex-col gap-4">
+                <div class="bg-slate-900 border border-slate-800 p-3 rounded-2xl shadow-xl aspect-video w-full">
+                    <video-js id="tvPlayer" class="vjs-big-play-centered" controls preload="auto" data-setup='{}'>
+                        <source :src="currentStream" type="application/x-mpegURL" />
+                    </video-js>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-white" x-text="currentChannel"></h2>
+                        <p class="text-xs text-slate-400 mt-1">پەخشی ڕاستەوخۆی بە کوالێتی بەرز</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Channels List (Similar to Image 3) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col h-[480px]">
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-tv"></i> کەناڵەکان
+                </h3>
+                
+                <div class="grid grid-cols-2 gap-3 overflow-y-auto pr-1">
+                    
+                    <!-- Rudaw HD -->
+                    <div @click="currentChannel = 'Rudaw HD'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.rudaw.net%2Fhls%2Frudaw-tv%2Fmaster.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-amber-500 to-red-600 flex items-center justify-center font-bold text-white mb-2 shadow">R</div>
+                        <span class="text-xs font-bold text-white">Rudaw HD</span>
+                    </div>
+
+                    <!-- AVA HD -->
+                    <div @click="currentChannel = 'AVA HD'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fexample.com%2Fava.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center font-bold text-white mb-2 shadow">AVA</div>
+                        <span class="text-xs font-bold text-white">AVA HD</span>
+                    </div>
+
+                    <!-- Channel 8 -->
+                    <div @click="currentChannel = 'Channel 8'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fexample.com%2Fch8.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-red-600 flex items-center justify-center font-bold text-white mb-2 shadow">8</div>
+                        <span class="text-xs font-bold text-white">Channel 8</span>
+                    </div>
+
+                    <!-- Kurdistan TV -->
+                    <div @click="currentChannel = 'Kurdistan TV'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fexample.com%2Fktv.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-amber-500 flex items-center justify-center font-bold text-white mb-2 shadow">K</div>
+                        <span class="text-xs font-bold text-white">Kurdistan TV</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation Bar (Matching Image 3) -->
+        <nav class="bg-slate-900 border-t border-slate-800 py-3 px-6 flex justify-around items-center text-xs text-slate-400">
+            <a href="#" class="flex flex-col items-center gap-1 text-indigo-400"><i class="fa-solid fa-house text-lg"></i>Live TV</a>
+            <a href="#" class="flex flex-col items-center gap-1 hover:text-white"><i class="fa-solid fa-film text-lg"></i>Movies</a>
+            <a href="#" class="flex flex-col items-center gap-1 hover:text-white"><i class="fa-solid fa-tv text-lg"></i>Series</a>
+            <a href="#" class="flex flex-col items-center gap-1 hover:text-white"><i class="fa-solid fa-user text-lg"></i>Profile</a>
+            <a href="#" class="flex flex-col items-center gap-1 hover:text-white"><i class="fa-solid fa-gear text-lg"></i>Settings</a>
+        </nav>
 
     </div>
+
+    <!-- Video.js Script -->
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
 
 </body>
 </html>
