@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Callvin.Tv - پەخشی تەلەڤیزیۆن</title>
+    <title>Nova TV - پەخشی تەلەڤیزیۆن</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -115,7 +115,7 @@
         <!-- Header -->
         <header class="bg-slate-900 border-b border-slate-800 py-4 px-6 shadow-md flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <h1 class="text-xl font-bold tracking-wide text-indigo-400">Amanj TV</h1>
+                <h1 class="text-xl font-bold tracking-wide text-indigo-400">Nova TV</h1>
             </div>
             <button @click="isUnlocked = false; accessKey = ''" class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-red-500/20 transition">
                 لۆگۆت / داخستن
@@ -140,7 +140,7 @@
                 </div>
             </div>
 
-            <!-- Channels List (Similar to Image 3) -->
+            <!-- Channels List -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col h-[480px]">
                 <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
                     <i class="fa-solid fa-tv"></i> کەناڵەکان
@@ -156,24 +156,66 @@
                     </div>
 
                     <!-- AVA HD -->
-                    <div @click="currentChannel = 'AVA HD'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fexample.com%2Fava.m3u8&ext=.m3u8'" 
+                    <div @click="currentChannel = 'AVA HD'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=http%3A%2F%2Fhlspackager.akamaized.net%2Flive%2FDB%2FAVA_TV%2FHLS%2FAVA_TV-avc1_2500000%3D10002%2Cmp4a_128000%3D20000.m3u8&ext=.m3u8'" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center font-bold text-white mb-2 shadow">AVA</div>
                         <span class="text-xs font-bold text-white">AVA HD</span>
                     </div>
 
                     <!-- Channel 8 -->
-                    <div @click="currentChannel = 'Channel 8'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fexample.com%2Fch8.m3u8&ext=.m3u8'" 
+                    <div @click="currentChannel = 'Channel 8'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.channel8.com%2FChannel8-Kurdish%2Ftracks-v4a1%2Fmono.m3u8&ext=.m3u8'" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-red-600 flex items-center justify-center font-bold text-white mb-2 shadow">8</div>
                         <span class="text-xs font-bold text-white">Channel 8</span>
                     </div>
 
-                    <!-- Kurdistan TV -->
-                    <div @click="currentChannel = 'Kurdistan TV'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fexample.com%2Fktv.m3u8&ext=.m3u8'" 
+                    <!-- Kurdsat HD -->
+                    <div @click="currentChannel = 'Kurdsat HD'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fhlspackager.akamaized.net%2Flive%2FDB%2FKURDSAT_HD%2FHLS%2FKURDSAT_HD-avc1_2500000%3D10002%2Cmp4a_128000%3D20000.m3u8&ext=.m3u8'" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
-                        <div class="w-12 h-12 rounded-lg bg-amber-500 flex items-center justify-center font-bold text-white mb-2 shadow">K</div>
-                        <span class="text-xs font-bold text-white">Kurdistan TV</span>
+                        <div class="w-12 h-12 rounded-lg bg-cyan-600 flex items-center justify-center font-bold text-white mb-2 shadow">KS</div>
+                        <span class="text-xs font-bold text-white">Kurdsat HD</span>
+                    </div>
+
+                    <!-- KurdMax -->
+                    <div @click="currentChannel = 'KurdMax'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F24768.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-600 flex items-center justify-center font-bold text-white mb-2 shadow">KM</div>
+                        <span class="text-xs font-bold text-white">KurdMax</span>
+                    </div>
+
+                    <!-- KurdMax Show -->
+                    <div @click="currentChannel = 'KurdMax Show'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F24770.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-teal-600 flex items-center justify-center font-bold text-white mb-2 shadow">KMS</div>
+                        <span class="text-xs font-bold text-white">KurdMax Show</span>
+                    </div>
+
+                    <!-- Ava Sport -->
+                    <div @click="currentChannel = 'Ava Sport'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1858987.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-orange-600 flex items-center justify-center font-bold text-white mb-2 shadow">AS</div>
+                        <span class="text-xs font-bold text-white">Ava Sport</span>
+                    </div>
+
+                    <!-- NRT -->
+                    <div @click="currentChannel = 'NRT'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F818053.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-700 flex items-center justify-center font-bold text-white mb-2 shadow">NRT</div>
+                        <span class="text-xs font-bold text-white">NRT</span>
+                    </div>
+
+                    <!-- NRT2 -->
+                    <div @click="currentChannel = 'NRT2'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F324579.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white mb-2 shadow">N2</div>
+                        <span class="text-xs font-bold text-white">NRT2</span>
+                    </div>
+
+                    <!-- NRT Sports -->
+                    <div @click="currentChannel = 'NRT Sports'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1858985.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-rose-600 flex items-center justify-center font-bold text-white mb-2 shadow">NS</div>
+                        <span class="text-xs font-bold text-white">NRT Sports</span>
                     </div>
 
                 </div>
@@ -181,7 +223,7 @@
 
         </main>
 
-        <!-- Bottom Navigation Bar (Matching Image 3) -->
+        <!-- Bottom Navigation Bar -->
         <nav class="bg-slate-900 border-t border-slate-800 py-3 px-6 flex justify-around items-center text-xs text-slate-400">
             <a href="#" class="flex flex-col items-center gap-1 text-indigo-400"><i class="fa-solid fa-house text-lg"></i>Live TV</a>
             <a href="#" class="flex flex-col items-center gap-1 hover:text-white"><i class="fa-solid fa-film text-lg"></i>Movies</a>
