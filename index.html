@@ -173,6 +173,13 @@
                         <span class="text-xs font-bold text-white">AVA HD</span>
                     </div>
 
+                    <!-- Avar HD -->
+                    <div @click="changeChannel('Avar HD', 'https://live.kurdtips.uno/proxy.php?url=http%3A%2F%2Favrstream.com%3A1935%2Flive%2FAvarTv%2Fplaylist.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-500 flex items-center justify-center font-bold text-white mb-2 shadow">AVR</div>
+                        <span class="text-xs font-bold text-white">Avar HD</span>
+                    </div>
+
                     <!-- Channel 8 -->
                     <div @click="changeChannel('Channel 8', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.channel8.com%2FChannel8-Kurdish%2Ftracks-v4a1%2Fmono.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
@@ -185,6 +192,13 @@
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-cyan-600 flex items-center justify-center font-bold text-white mb-2 shadow">KS</div>
                         <span class="text-xs font-bold text-white">Kurdsat HD</span>
+                    </div>
+
+                    <!-- Kurdsat News -->
+                    <div @click="changeChannel('Kurdsat News', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F113226.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-sky-600 flex items-center justify-center font-bold text-white mb-2 shadow">KSN</div>
+                        <span class="text-xs font-bold text-white">Kurdsat News</span>
                     </div>
 
                     <!-- KurdMax -->
@@ -227,6 +241,118 @@
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-rose-600 flex items-center justify-center font-bold text-white mb-2 shadow">NS</div>
                         <span class="text-xs font-bold text-white">NRT Sports</span>
+                    </div>
+
+                    <!-- Niga Movies -->
+                    <div @click="changeChannel('Niga Movies', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1858951.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-purple-600 flex items-center justify-center font-bold text-white mb-2 shadow">NIG</div>
+                        <span class="text-xs font-bold text-white">Niga Movies</span>
+                    </div>
+
+                    <!-- Astera Movies -->
+                    <div @click="changeChannel('Astera Movies', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F324618.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-violet-600 flex items-center justify-center font-bold text-white mb-2 shadow">AST</div>
+                        <span class="text-xs font-bold text-white">Astera Movies</span>
+                    </div>
+
+                    <!-- Khak HD -->
+                    <div @click="changeChannel('Khak HD', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1859024.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-amber-700 flex items-center justify-center font-bold text-white mb-2 shadow">KH</div>
+                        <span class="text-xs font-bold text-white">Khak HD</span>
+                    </div>
+
+                    <!-- Reng Family -->
+                    <div @click="changeChannel('Reng Family', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1859030.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-pink-600 flex items-center justify-center font-bold text-white mb-2 shadow">RF</div>
+                        <span class="text-xs font-bold text-white">Reng Family</span>
+                    </div>
+
+                    <!-- Trt Kurdi -->
+                    <div @click="changeChannel('Trt Kurdi', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Ftv-trtkurdi.medya.trt.com.tr%2Fmaster_720.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-red-800 flex items-center justify-center font-bold text-white mb-2 shadow">TRT</div>
+                        <span class="text-xs font-bold text-white">Trt Kurdi</span>
+                    </div>
+
+                    <!-- Al-hadath -->
+                    <div @click="changeChannel('Al-hadath', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.alarabiya.net%2Falarabiapublish%2Falhadath.smil%2Falarabiapublish%2Falhadath_1080p%2Fchunks.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-stone-700 flex items-center justify-center font-bold text-white mb-2 shadow">HDT</div>
+                        <span class="text-xs font-bold text-white">Al-hadath</span>
+                    </div>
+
+                    <!-- Arabia -->
+                    <div @click="changeChannel('Arabia', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive-stream.skynewsarabia.com%2Fc-horizontal-channel%2Fhorizontal-stream%2Findex.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-sky-800 flex items-center justify-center font-bold text-white mb-2 shadow">SKN</div>
+                        <span class="text-xs font-bold text-white">Arabia</span>
+                    </div>
+
+                    <!-- MBC 1 -->
+                    <div @click="changeChannel('MBC 1', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F22941-argued.dn-4kott.com%252Flive%252F2d80d2e615%252F27a38d346b0d%252F924910.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white mb-2 shadow">MBC</div>
+                        <span class="text-xs font-bold text-white">MBC 1</span>
+                    </div>
+
+                    <!-- MBC 2 -->
+                    <div @click="changeChannel('MBC 2', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F22941-argued.dn-4kott.com%252Flive%252F2d80d2e615%252F27a38d346b0d%252F924909.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white mb-2 shadow">M2</div>
+                        <span class="text-xs font-bold text-white">MBC 2</span>
+                    </div>
+
+                    <!-- MBC 3 -->
+                    <div @click="changeChannel('MBC 3', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F22941-argued.dn-4kott.com%252Flive%252F2d80d2e615%252F27a38d346b0d%252F924908.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white mb-2 shadow">M3</div>
+                        <span class="text-xs font-bold text-white">MBC 3</span>
+                    </div>
+
+                    <!-- MBC 4 -->
+                    <div @click="changeChannel('MBC 4', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F22941-argued.dn-4kott.com%252Flive%252F2d80d2e615%252F27a38d346b0d%252F924907.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white mb-2 shadow">M4</div>
+                        <span class="text-xs font-bold text-white">MBC 4</span>
+                    </div>
+
+                    <!-- MBC 5 -->
+                    <div @click="changeChannel('MBC 5', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F22941-argued.dn-4kott.com%252Flive%252F2d80d2e615%252F27a38d346b0d%252F924906.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white mb-2 shadow">M5</div>
+                        <span class="text-xs font-bold text-white">MBC 5</span>
+                    </div>
+
+                    <!-- MBC Drama -->
+                    <div @click="changeChannel('MBC Drama', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F22941-argued.dn-4kott.com%252Flive%252F2d80d2e615%252F27a38d346b0d%252F924904.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-700 flex items-center justify-center font-bold text-white mb-2 shadow">DR</div>
+                        <span class="text-xs font-bold text-white">MBC Drama</span>
+                    </div>
+
+                    <!-- MBC Max -->
+                    <div @click="changeChannel('MBC Max', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F22941-argued.dn-4kott.com%252Flive%252F2d80d2e615%252F27a38d346b0d%252F924900.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-blue-800 flex items-center justify-center font-bold text-white mb-2 shadow">MAX</div>
+                        <span class="text-xs font-bold text-white">MBC Max</span>
+                    </div>
+
+                    <!-- Shams HD -->
+                    <div @click="changeChannel('Shams HD', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fstream.shams.tv%2Fhls%2F0%2Fstream.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-yellow-600 flex items-center justify-center font-bold text-white mb-2 shadow">SH</div>
+                        <span class="text-xs font-bold text-white">Shams HD</span>
+                    </div>
+
+                    <!-- BBC News -->
+                    <div @click="changeChannel('BBC News', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fvs-hls-push-ww-live.akamaized.net%2Fx%3D4%2Fi%3Durn%3Abbc%3Apips%3Aservice%3Abbc_news_channel_hd%2Ft%3D3840%2Fv%3Dpv14%2Fb%3D5070016%2Fmain.m3u8&ext=.m3u8')" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-red-700 flex items-center justify-center font-bold text-white mb-2 shadow">BBC</div>
+                        <span class="text-xs font-bold text-white">BBC News</span>
                     </div>
 
                 </div>
