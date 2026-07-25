@@ -176,6 +176,13 @@
                 
                 <div class="grid grid-cols-2 gap-3 overflow-y-auto pr-1">
                     
+                    <!-- Nova HD -->
+                    <div @click="changeChannel('Nova HD', 'http://m.live.net.sa:1935/live/quran/playlist.m3u8', false)" 
+                         class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-indigo-600 to-violet-700 flex items-center justify-center font-bold text-white mb-2 shadow">NOVA</div>
+                        <span class="text-xs font-bold text-white">Nova HD</span>
+                    </div>
+
                     <!-- Afarin TV -->
                     <div @click="changeChannel('Afarin TV', 'https://gg.hls2.xyz/live/Afarin%20Kids%20TV/playlist.m3u8', false)" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
