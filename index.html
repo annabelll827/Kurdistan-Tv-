@@ -63,8 +63,18 @@
               if (this.accessKey.trim() === 'Callvin.Tv') {
                   this.isUnlocked = true;
                   this.errorMessage = false;
+                  setTimeout(() => { changeChannel('Rudaw HD', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.rudaw.net%2Fhls%2Frudaw-tv%2Fmaster.m3u8&ext=.m3u8'); }, 200);
               } else {
                   this.errorMessage = true;
+              }
+          },
+          changeChannel(name, streamUrl) {
+              this.currentChannel = name;
+              this.currentStream = streamUrl;
+              if (window.player) {
+                  window.player.src({ src: streamUrl, type: 'application/x-mpegURL' });
+                  window.player.load();
+                  window.player.play().catch(e => console.log('Auto-play prevented'));
               }
           }
       }">
@@ -90,6 +100,7 @@
             <input 
                 type="text" 
                 x-model="accessKey" 
+                @keyup.enter="unlock()"
                 class="code-input w-full px-6 py-4"
                 placeholder="Enter Access Key"
             />
@@ -149,70 +160,70 @@
                 <div class="grid grid-cols-2 gap-3 overflow-y-auto pr-1">
                     
                     <!-- Rudaw HD -->
-                    <div @click="currentChannel = 'Rudaw HD'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.rudaw.net%2Fhls%2Frudaw-tv%2Fmaster.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('Rudaw HD', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.rudaw.net%2Fhls%2Frudaw-tv%2Fmaster.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-amber-500 to-red-600 flex items-center justify-center font-bold text-white mb-2 shadow">R</div>
                         <span class="text-xs font-bold text-white">Rudaw HD</span>
                     </div>
 
                     <!-- AVA HD -->
-                    <div @click="currentChannel = 'AVA HD'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=http%3A%2F%2Fhlspackager.akamaized.net%2Flive%2FDB%2FAVA_TV%2FHLS%2FAVA_TV-avc1_2500000%3D10002%2Cmp4a_128000%3D20000.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('AVA HD', 'https://live.kurdtips.uno/proxy.php?url=http%3A%2F%2Fhlspackager.akamaized.net%2Flive%2FDB%2FAVA_TV%2FHLS%2FAVA_TV-avc1_2500000%3D10002%2Cmp4a_128000%3D20000.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center font-bold text-white mb-2 shadow">AVA</div>
                         <span class="text-xs font-bold text-white">AVA HD</span>
                     </div>
 
                     <!-- Channel 8 -->
-                    <div @click="currentChannel = 'Channel 8'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.channel8.com%2FChannel8-Kurdish%2Ftracks-v4a1%2Fmono.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('Channel 8', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.channel8.com%2FChannel8-Kurdish%2Ftracks-v4a1%2Fmono.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-red-600 flex items-center justify-center font-bold text-white mb-2 shadow">8</div>
                         <span class="text-xs font-bold text-white">Channel 8</span>
                     </div>
 
                     <!-- Kurdsat HD -->
-                    <div @click="currentChannel = 'Kurdsat HD'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fhlspackager.akamaized.net%2Flive%2FDB%2FKURDSAT_HD%2FHLS%2FKURDSAT_HD-avc1_2500000%3D10002%2Cmp4a_128000%3D20000.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('Kurdsat HD', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Fhlspackager.akamaized.net%2Flive%2FDB%2FKURDSAT_HD%2FHLS%2FKURDSAT_HD-avc1_2500000%3D10002%2Cmp4a_128000%3D20000.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-cyan-600 flex items-center justify-center font-bold text-white mb-2 shadow">KS</div>
                         <span class="text-xs font-bold text-white">Kurdsat HD</span>
                     </div>
 
                     <!-- KurdMax -->
-                    <div @click="currentChannel = 'KurdMax'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F24768.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('KurdMax', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F24768.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-emerald-600 flex items-center justify-center font-bold text-white mb-2 shadow">KM</div>
                         <span class="text-xs font-bold text-white">KurdMax</span>
                     </div>
 
                     <!-- KurdMax Show -->
-                    <div @click="currentChannel = 'KurdMax Show'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F24770.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('KurdMax Show', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252F123tv.pro%252Flive%252FaSKpxnSj%252FhhewYcb%252F24770.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-teal-600 flex items-center justify-center font-bold text-white mb-2 shadow">KMS</div>
                         <span class="text-xs font-bold text-white">KurdMax Show</span>
                     </div>
 
                     <!-- Ava Sport -->
-                    <div @click="currentChannel = 'Ava Sport'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1858987.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('Ava Sport', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1858987.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-orange-600 flex items-center justify-center font-bold text-white mb-2 shadow">AS</div>
                         <span class="text-xs font-bold text-white">Ava Sport</span>
                     </div>
 
                     <!-- NRT -->
-                    <div @click="currentChannel = 'NRT'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F818053.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('NRT', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F818053.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-blue-700 flex items-center justify-center font-bold text-white mb-2 shadow">NRT</div>
                         <span class="text-xs font-bold text-white">NRT</span>
                     </div>
 
                     <!-- NRT2 -->
-                    <div @click="currentChannel = 'NRT2'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F324579.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('NRT2', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F324579.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white mb-2 shadow">N2</div>
                         <span class="text-xs font-bold text-white">NRT2</span>
                     </div>
 
                     <!-- NRT Sports -->
-                    <div @click="currentChannel = 'NRT Sports'; currentStream = 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1858985.m3u8%26ext%3D.m3u8&ext=.m3u8'" 
+                    <div @click="changeChannel('NRT Sports', 'https://live.kurdtips.uno/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1858985.m3u8%26ext%3D.m3u8&ext=.m3u8')" 
                          class="bg-slate-800/60 border border-slate-700/50 p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-slate-800 transition">
                         <div class="w-12 h-12 rounded-lg bg-rose-600 flex items-center justify-center font-bold text-white mb-2 shadow">NS</div>
                         <span class="text-xs font-bold text-white">NRT Sports</span>
@@ -234,8 +245,12 @@
 
     </div>
 
-    <!-- Video.js Script -->
+    <!-- Video.js & Initialization Script -->
     <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <script>
+        videojs.options.html5 = { nativeAudioTracks: false, nativeVideoTracks: false };
+        window.player = videojs('tvPlayer');
+    </script>
 
 </body>
 </html>
